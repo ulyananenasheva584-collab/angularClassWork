@@ -1,0 +1,27 @@
+    <div class="todo-container">
+    <h2>ToDo лист</h2>
+
+    <div class="todos-list">
+        @for (todo of todos(); track todo.id) {
+        <div class="todo-item" [class.striked]="todo.completed">
+            <input 
+            type="checkbox" 
+            [checked]="todo.completed" 
+            (change)="toggleTodo(todo.id)">
+            <span>{{ todo.title }}</span>
+            <button class="ml-2 font-bold text-fuchsia-700" (click)="removeTodo(todo.id)"> X</button>
+        </div>
+        }
+    </div>
+
+    <h2>Добавить дело</h2>
+    
+    <div class="add-todo">
+        <input 
+        type="text" 
+        [(ngModel)]="input" 
+        (keyup.enter)="addTodo()"
+        placeholder="Введите название дела">
+        <button (click)="addTodo()">Добавить</button>
+    </div>
+    </div>
