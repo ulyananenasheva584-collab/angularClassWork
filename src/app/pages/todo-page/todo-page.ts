@@ -14,17 +14,6 @@ export class TodoPage {
 
   todos = signal<Todo[]>([])
 
-  toggleTodo(id: number){
-    this.todos.update(prevTodos =>
-      prevTodos.map(todo =>{
-        if(todo.id === id){
-          return{ ...todo, completed: !todo.completed}
-        }
-        return todo
-      })
-    )
-  }
-
   addTodo(){
     const newTodo: Todo = {
       id: Date.now(),
